@@ -1,0 +1,23 @@
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# .NET build output
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+
+# OS
+.DS_Store
+Thumbs.db
