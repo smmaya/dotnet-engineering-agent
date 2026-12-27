@@ -11,6 +11,10 @@
 TestResults/
 artifacts/
 
+# Python test output
+__pycache__/
+*.py[cod]
+
 # Local configuration and secrets
 .env
 .env.*

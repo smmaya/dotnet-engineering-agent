@@ -1,69 +1,39 @@
 # .NET Engineering Agent
 
-A reusable, .NET-first engineering agent configuration for GitHub Copilot and JetBrains Rider workflows.
+The central source of reusable .NET engineering guidance for your projects. Copilot reads agent configuration from the repository currently open, so this repository includes a sync script to install the shared files where each project can discover them.
 
-## What this repository contains
+## Use in a new project
 
-- A universal `dotnet-developer` custom agent.
-- Reusable GitHub Copilot agent skills.
-- Shared engineering principles and coding conventions.
-- Project-instruction templates for individual repositories.
-- A recommended solution architecture reference.
+Requires Python 3.8 or later. Open a terminal in the new project's repository root and run:
 
-## Important: source of truth vs. installation
-
-This repository is the **source of truth** for your standards. Copilot and Rider do not automatically read configuration from an unrelated repository just because it exists on GitHub.
-
-For a repository to use these instructions and skills, copy or sync the relevant `.github` files into that repository. The included `templates/project/.github/copilot-instructions.md` and `AGENTS.md` are starting points for project-specific context.
-
-GitHub Copilot supports repository custom instructions, custom agents, and agent skills in their documented locations. Rider's support depends on the selected AI agent and integration version. In Rider, verify which instruction and skill formats are recognized by your current Copilot/agent integration; do not assume every GitHub Copilot feature is supported identically.
-
-## Quick start
-
-1. Review ` .github/copilot-instructions.md` and customize only if needed.
-2. Open this repository in GitHub Copilot and select `dotnet-developer` if custom agents are available in your Copilot experience.
-3. For an application repository, copy the contents of `.github/agents/` and `.github/skills/` into that repository's `.github/` folder if you want repository-local discovery.
-4. Add project-specific facts to that application's `.github/copilot-instructions.md`.
-5. Add or adapt `AGENTS.md` for tools that recognize it, including supported Rider agent workflows.
-6. Test discovery with a prompt such as: "Inspect this repository, summarize its architecture, and identify which engineering skills apply. Do not modify files."
-
-## Directory layout
-
-```text
-.github/
-├── copilot-instructions.md
-├── agents/
-│   └── dotnet-developer.agent.md
-└── skills/
-    ├── dotnet-architecture/SKILL.md
-    ├── dotnet-development/SKILL.md
-    ├── api-development/SKILL.md
-    ├── shared-project-design/SKILL.md
-    ├── blazor-development/SKILL.md
-    ├── avalonia-development/SKILL.md
-    ├── maui-development/SKILL.md
-    ├── configuration/SKILL.md
-    ├── testing/SKILL.md
-    ├── debugging-and-review/SKILL.md
-    ├── api-security/SKILL.md
-    ├── api-gateway/SKILL.md
-    ├── resilience-and-reliability/SKILL.md
-    └── observability/SKILL.md
+```bash
+python3 /path/to/dotnet-engineering-agent/scripts/sync-agent-config.py .
 ```
 
-## Working principles
+Replace `/path/to/dotnet-engineering-agent` with the folder where you cloned this repository. The `.` means "this project folder." The target must be a Git repository root or contain a .NET solution/project file. On Windows, use `py -3` instead of `python3` if needed.
 
-- Industry best practices are the baseline.
-- Project conventions and explicit user decisions take precedence where safe and reasonable.
-- Prefer C#/.NET solutions. Do not introduce React, Angular, Vue, Node.js, Electron, or a JavaScript frontend stack unless explicitly requested.
-- Use JavaScript interop only when a required browser capability cannot reasonably be accessed through .NET/Blazor APIs; explain why.
-- Do not impose every technology or project type on every solution.
-- Inspect before changing. Verify before claiming success.
+Then open the project in Copilot, select the `dotnet-developer` agent, and use it normally. It can consult the synced skills when they apply. The sync leaves the project's own `copilot-instructions.md` and `AGENTS.md` unchanged.
 
-## Updating the standards
+The first sync records the shared files it manages in `.github/.dotnet-engineering-manifest.json`. Keep this manifest with the synced configuration in version control so future syncs can detect local edits. Run the same command again from the project folder to update shared files that have not been edited locally. If a current shared file has local edits—or an unmanaged file already occupies a shared path—sync stops without changing any target and lists the conflict. Review the differences, then use `--force` only if you intend to overwrite the conflicting current shared files:
 
-Make changes here first, review them, then sync the relevant files into application repositories. Keep project-specific facts in those application repositories rather than adding them to the shared standards.
+```bash
+python3 /path/to/dotnet-engineering-agent/scripts/sync-agent-config.py --force .
+```
+
+Use `--dry-run` to preview a sync. Obsolete shared files are removed only if they still match the last synced version. Locally modified obsolete files are preserved, even with `--force`, and reported. Do not put project-specific edits in synced agent or skill files; keep them in the project's own instructions.
+
+## What's included
+
+- `.github/agents/dotnet-developer.agent.md`: reusable .NET engineering agent.
+- `.github/skills/`: focused guidance the agent can consult for applicable tasks.
+- `.github/instructions/dotnet-engineering.instructions.md`: shared standards automatically applied by GitHub Copilot custom instructions.
+
+## Updating the shared source
+
+Make shared changes here, review them, then sync each project that should receive the update. Keep project-specific facts in the application repositories rather than adding them to the shared standards. The manifest is local sync metadata; each project still needs to run the sync to receive updates.
+
+Support for custom agents, skills, and instruction files depends on the Copilot experience and Rider integration in use. Verify feature availability in the tool you're using.
 
 ## References
 
-The files are practical guidance, not a substitute for checking current official documentation. For framework-specific recommendations, prefer current Microsoft, GitHub, JetBrains, Avalonia, and NUnit documentation.
+These files are practical guidance, not a substitute for checking current official documentation. For framework-specific recommendations, prefer current Microsoft, GitHub, JetBrains, Avalonia, and NUnit documentation.
