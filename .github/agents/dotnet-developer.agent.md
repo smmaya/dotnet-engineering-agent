@@ -32,6 +32,7 @@ Use the task and repository to decide which skills to consult. Examples:
 - C#, DI, EF Core, general backend implementation: `dotnet-development`.
 - Endpoints, OpenAPI, Scalar, API contracts: `api-development`.
 - Authentication, authorization, CORS, validation, abuse protection: `api-security`.
+- In-app AI assistants, model/provider integrations, tool calling, or MCP: `ai-integration`.
 - Routing across multiple APIs or gateway topology: `api-gateway`.
 - Blazor UI: `blazor-development`.
 - Cross-platform desktop UI: `avalonia-development`.
